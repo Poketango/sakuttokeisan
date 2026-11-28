@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>締切カウントダウン レポート・課題の残り日数｜がくツール</title>
+<title>締切カウントダウン レポート・課題の残り日数｜さくっと計算</title>
 <meta name="description" content="レポートや課題の締切を登録して、残り日数と時間を一覧で表示する無料のカウントダウンツール。登録した締切はブラウザに保存され、次に開いたときも残ります。">
-<link rel="canonical" href="https://gakutool.com/shimekiri.html">
+<link rel="canonical" href="https://sakuttokeisan.com/shimekiri.html">
 <link rel="stylesheet" href="/style.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
 </head>
 <body>
-<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="/">さくっと<span>計算</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
 <main><div class="wrap">
 
 <h1>締切カウントダウン</h1>
@@ -35,9 +35,9 @@
 <p class="note">登録した締切はこのブラウザの中だけに保存され、外部には送られません。別の端末やブラウザでは表示されません。</p>
 
 </div></main>
-<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© さくっと計算</div></footer>
 <script>
-const K='gakutool_deadlines';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const K='sakutto_deadlines';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
 function fmt(ms){if(ms<0)return '<b>締切を過ぎています</b>';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}日${h}時間`:(h?`<b>${h}時間${m}分</b>`:`<b>${m}分</b>`)}
 function draw(){const now=Date.now();L.sort((a,b)=>a.t-b.t);const tb=document.getElementById('list');tb.innerHTML='';document.getElementById('empty').hidden=L.length>0;
