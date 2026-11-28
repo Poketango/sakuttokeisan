@@ -18,7 +18,7 @@
 <div class="tool">
 <div class="row">
 <div><label>授業の回数</label><input id="n" type="number" value="15" style="width:100px"></div>
-<div><label>出席の条件</label><select id="rule"><option value="0.6667">3分の2以上</option><option value="0.8">5分の4以上（8割）</option><option value="0.7">7割以上</option><option value="0.75">4分の3以上</option><option value="0.5">半分以上</option></select></div>
+<div><label>出席の条件</label><select id="rule"><option value="2/3">3分の2以上</option><option value="4/5">5分の4以上（8割）</option><option value="7/10">7割以上</option><option value="3/4">4分の3以上</option><option value="1/2">半分以上</option></select></div>
 <div><label>今までの欠席</label><input id="ab" type="number" value="0" style="width:100px"></div>
 <div><label>今までの遅刻</label><input id="lt" type="number" value="0" style="width:100px"></div>
 <div><label>遅刻何回で欠席1回</label><input id="lr" type="number" value="3" style="width:100px"></div>
@@ -38,8 +38,8 @@
 </div></main>
 <footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
 <script>
-function f(){const n=+document.getElementById('n').value||0,r=+document.getElementById('rule').value,ab=+document.getElementById('ab').value||0,lt=+document.getElementById('lt').value||0,lr=+document.getElementById('lr').value||0;
-const mustAttend=Math.ceil(n*r-1e-9),maxAb=n-mustAttend,used=ab+(lr?Math.floor(lt/lr):0),left=maxAb-used,el=document.getElementById('res');
+function f(){const n=+document.getElementById('n').value||0,rr=document.getElementById('rule').value.split('/'),ab=+document.getElementById('ab').value||0,lt=+document.getElementById('lt').value||0,lr=+document.getElementById('lr').value||0;
+const mustAttend=Math.ceil(n*(+rr[0])/(+rr[1])-1e-9),maxAb=n-mustAttend,used=ab+(lr?Math.floor(lt/lr):0),left=maxAb-used,el=document.getElementById('res');
 let m=`${n}回中${mustAttend}回の出席が必要なので、休めるのは全部で${maxAb}回です。<br>`;
 if(lr&&lt)m+=`遅刻${lt}回は欠席${Math.floor(lt/lr)}回として数えています。`+(lt%lr?`あと${lr-lt%lr}回遅刻すると欠席がもう1回増えます。`:'')+'<br>';
 m+=left>=0?`あと <span class="big">${left}</span> 回休めます。`:`<b>欠席が上限を${-left}回超えています。先生や学生課に相談しましょう。</b>`;
