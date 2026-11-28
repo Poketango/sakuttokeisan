@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字数カウント レポートの字数と原稿用紙換算｜がくツール</title>
+<meta name="description" content="レポートの文字数を、空白・改行込みと抜きで同時にカウント。400字詰め原稿用紙で何枚分か、指定字数まであと何文字かも分かる無料ツールです。">
+<link rel="canonical" href="https://gakutool.com/moji.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>文字数カウント</h1>
+<p class="lead">文章を貼り付けると、その場で文字数を数えます。レポートの指定字数を入れておくと、あと何文字書けばいいかも表示します。</p>
+<div class="tool">
+<textarea id="tx" placeholder="ここに文章を貼り付けてください"></textarea>
+<div class="row" style="margin-top:8px"><div><label>指定の文字数</label><input id="target" type="number" value="2000" style="width:120px"></div><div><button class="sub" id="clr">文章を消す</button></div></div>
+<div class="result">
+<table>
+<tr><th>空白・改行を除いた文字数</th><td><span class="big" id="c1">0</span> 字</td></tr>
+<tr><th>空白・改行を含む文字数</th><td id="c2">0</td></tr>
+<tr><th>改行を除き空白を含む文字数</th><td id="c3">0</td></tr>
+<tr><th>行数・段落数</th><td id="c4">0</td></tr>
+<tr><th>400字詰め原稿用紙</th><td id="c5">0</td></tr>
+</table>
+<div id="tg" style="margin-top:8px"></div><div class="bar"><i id="br"></i></div>
+</div>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>レポートの文字数はどれで数えるのか</h2>
+<p>「2000字程度」と言われたとき、空白や改行を数えるかどうかは先生によって考え方が違います。ただ、多くの場合は本文の文字だけ、つまり空白と改行を除いた数で考えておけば大きく外れません。WordやGoogleドキュメントの文字カウントも、ふつうは空白を含まない数を大きく表示します。</p>
+<p>心配なときは、上の表の一番上と二番目の両方を見て、どちらで数えても条件を満たすように書いておくのが確実です。提出画面に字数制限があるオンライン提出の場合は、システムが改行も1文字として数えることがあるので、空白・改行を含む数で制限を超えていないか確かめてください。</p>
+<h2>「程度」「以上」「以内」の違い</h2>
+<p>「2000字以内」なら2000字を1文字でも超えてはいけません。「2000字以上」なら下限で、少し超えるのは問題になりません。「2000字程度」は前後1割、つまり1800字から2200字あたりが目安と言われることが多いです。ただし8割を切ると内容が足りないと見られやすいので、程度と言われたら指定の9割以上は書いておくと安心です。</p>
+<h2>原稿用紙換算について</h2>
+<p>原稿用紙の枚数は、400字詰めとして本文の文字数を400で割った数を表示しています。実際の原稿用紙では段落の始めを1マス空けたり、行の途中で段落が終わると残りのマスが空いたりするので、手書きで書くと表示より少し多くなります。原稿用紙での提出なら、表示より1割ほど余裕をみてください。</p>
+<h2>字数が足りないときの考え方</h2>
+<p>同じことを言い換えて水増しすると、読む側にはすぐに分かります。字数が足りないときは、主張を支える具体例を一つ足す、反対の立場から見るとどうなるかを書く、授業で扱った内容と自分の経験を結びつける、といった中身を増やす方向で考えると、評価も上がりやすくなります。</p>
+<p class="note">貼り付けた文章はこのページの中だけで数えていて、どこにも送られません。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+const tx=document.getElementById('tx'),tg=document.getElementById('target');
+function f(){const s=tx.value;const a=[...s.replace(/\s/g,'')].length,b=[...s].length,c=[...s.replace(/[\r\n]/g,'')].length;
+const lines=s?s.split(/\n/).length:0,paras=s.split(/\n\s*\n|\n/).filter(x=>x.trim()).length;
+document.getElementById('c1').textContent=a;document.getElementById('c2').textContent=b;document.getElementById('c3').textContent=c;
+document.getElementById('c4').textContent=`${lines}行 ${paras}段落`;document.getElementById('c5').textContent=`${(a/400).toFixed(1)}枚分`;
+const t=parseInt(tg.value)||0,el=document.getElementById('tg');
+if(t){const d=t-a;el.textContent=d>0?`指定の${t}字まで、あと${d}字です。`:`指定の${t}字を${-d}字超えています。`;document.getElementById('br').style.width=Math.min(100,a/t*100)+'%'}else el.textContent=''}
+tx.oninput=f;tg.oninput=f;document.getElementById('clr').onclick=()=>{tx.value='';f()};f();
+</script>
+</body>
+</html>

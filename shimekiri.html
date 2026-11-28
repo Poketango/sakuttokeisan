@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>締切カウントダウン レポート・課題の残り日数｜がくツール</title>
+<meta name="description" content="レポートや課題の締切を登録して、残り日数と時間を一覧で表示する無料のカウントダウンツール。登録した締切はブラウザに保存され、次に開いたときも残ります。">
+<link rel="canonical" href="https://gakutool.com/shimekiri.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>締切カウントダウン</h1>
+<p class="lead">課題名と締切の日時を入れると、残り時間の短い順に並べて表示します。登録した内容はこの端末のブラウザに保存されます。</p>
+<div class="tool">
+<div class="row">
+<div><label>課題名</label><input id="name" placeholder="例 経済学のレポート" style="width:240px"></div>
+<div><label>締切の日時</label><input id="dt" type="datetime-local"></div>
+<div><button id="add">追加する</button></div>
+</div>
+<table style="margin-top:14px"><thead><tr><th>課題</th><th>締切</th><th>残り</th><th></th></tr></thead><tbody id="list"></tbody></table>
+<p class="note" id="empty">まだ締切が登録されていません。</p>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>締切は「日付」より「時刻」で覚える</h2>
+<p>大学の課題で多い失敗が、締切の日付は覚えていたのに時刻を勘違いしていたというものです。オンラインの提出システムでは、締切が23時59分ではなく、授業の開始時刻や正午に設定されていることがよくあります。「金曜締切」と聞いたら、金曜の何時かまで必ず確かめておきましょう。</p>
+<p>このツールは日付と時刻の両方で登録するので、残りが24時間を切った課題はひと目で分かります。複数の授業の課題が重なる時期は、残り時間の短い順に並ぶ一覧を見ながら、手をつける順番を決めると混乱しにくくなります。</p>
+<h2>締切直前に提出すると起きやすいこと</h2>
+<p>締切の数分前は、同じ授業の学生が一斉に提出するので、提出システムが重くなりがちです。ファイルの形式が指定と違って受け付けられなかったり、通信が切れて送信できなかったりすることもあります。締切を1分でも過ぎると受け取ってもらえない授業も多いので、少なくとも数時間前には出し終えておくのが安全です。</p>
+<h2>逆算して予定を立てる</h2>
+<p>2000字程度のレポートでも、資料を読む時間、構成を考える時間、書く時間、読み直す時間を合わせると、まとまった時間が必要です。締切の1週間前には資料を集め、3日前には書き始めるといったように、締切から逆に数えて小さな目標を作っておくと、直前に慌てずに済みます。</p>
+<p class="note">登録した締切はこのブラウザの中だけに保存され、外部には送られません。別の端末やブラウザでは表示されません。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+const K='gakutool_deadlines';let L=[];try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}
+function fmt(ms){if(ms<0)return '<b>締切を過ぎています</b>';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}日${h}時間`:(h?`<b>${h}時間${m}分</b>`:`<b>${m}分</b>`)}
+function draw(){const now=Date.now();L.sort((a,b)=>a.t-b.t);const tb=document.getElementById('list');tb.innerHTML='';document.getElementById('empty').hidden=L.length>0;
+L.forEach((x,i)=>{const d=new Date(x.t),tr=document.createElement('tr');tr.innerHTML=`<td></td><td>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</td><td>${fmt(x.t-now)}</td><td><button class="sub">消す</button></td>`;tr.children[0].textContent=x.n;tr.querySelector('button').onclick=()=>{L.splice(i,1);save();draw()};tb.appendChild(tr)})}
+document.getElementById('add').onclick=()=>{const n=document.getElementById('name').value.trim()||'課題',v=document.getElementById('dt').value;if(!v)return;L.push({n,t:new Date(v).getTime()});save();draw();document.getElementById('name').value=''};
+draw();setInterval(draw,30000);
+</script>
+</body>
+</html>

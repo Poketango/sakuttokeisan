@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卒業単位の計算 あと何単位で卒業できるか｜がくツール</title>
+<meta name="description" content="卒業に必要な単位数と今の修得単位から、残りの単位と1学期あたりに取るべき単位数を計算。履修登録の上限（CAP制）を入れて、間に合うかどうかも確かめられます。">
+<link rel="canonical" href="https://gakutool.com/tani.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>卒業単位の計算</h1>
+<p class="lead">今までに取った単位と、卒業までの学期数を入れると、1学期あたり何単位取ればいいかが分かります。</p>
+<div class="tool">
+<div class="row">
+<div><label>卒業に必要な単位</label><input id="need" type="number" value="124" style="width:110px"></div>
+<div><label>今までに修得した単位</label><input id="have" type="number" value="0" style="width:110px"></div>
+<div><label>今の学年</label><select id="year"><option value="1">1年</option><option value="2">2年</option><option value="3">3年</option><option value="4">4年</option></select></div>
+<div><label>今は</label><select id="term"><option value="0">前期が始まる前</option><option value="1">前期が終わったところ</option><option value="2">後期が終わったところ</option></select></div>
+<div><label>1学期の履修上限</label><input id="cap" type="number" value="24" style="width:110px"></div>
+</div>
+<div class="result" id="res"></div>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>卒業に必要な単位は124単位が多い</h2>
+<p>日本の4年制大学では、卒業に必要な単位数を124単位以上とする大学がほとんどです。これは大学設置基準という国のルールで決められている最低ラインで、学部によってはそれより多く設定されていることもあります。医学部や薬学部のように6年制の学部は、まったく違う数字になります。</p>
+<p>124単位を8学期で割ると、1学期あたり15.5単位です。2単位の授業なら8コマ程度なので、数字だけ見るとそれほど多くありません。それでも単位が足りなくなる人が出るのは、総数とは別に「必修科目」「分野ごとの必要単位」が決まっているからです。</p>
+<h2>総数だけでなく区分ごとの単位にも注意</h2>
+<p>多くの大学では、卒業単位の中身が細かく分けられています。たとえば外国語で何単位、専門の必修で何単位、教養科目で何単位といった形です。総数が124単位を超えていても、どれか一つの区分が足りなければ卒業できません。とくに必修の語学やゼミは、落とすと次の年に同じ授業を取り直すしかないことが多く、時間割が組みにくくなります。</p>
+<p>このツールで出せるのは総数の目安です。区分ごとの残りは、大学のポータルサイトにある単位修得状況の画面で確認するのが確実です。</p>
+<h2>CAP制で取れる単位には上限がある</h2>
+<p>最近の大学では、1学期や1年間に履修登録できる単位数に上限を設けるCAP制を取り入れているところが多くあります。上限は1学期あたり20から26単位くらいが一般的です。単位を落とした分を後から取り返そうとしても、この上限があるので一気には取り戻せません。</p>
+<p>上のツールでは、残りの単位を残りの学期で割った数が、入力した履修上限を超えていないかも確かめています。上限を超えてしまう場合は、計算上はもう挽回が難しい状態です。GPAが高いと上限が緩くなる大学もあるので、要項を確かめてみてください。</p>
+<h2>4年生を楽にするための考え方</h2>
+<p>就職活動や卒業研究で忙しくなる4年生のために、3年生までに卒業単位のほとんどを取っておく人が多いです。1年生と2年生のうちは履修上限いっぱいまで登録しておき、多少落としても余裕があるようにしておくと、後半の学期がぐっと楽になります。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+function f(){const need=+document.getElementById('need').value||0,have=+document.getElementById('have').value||0,y=+document.getElementById('year').value,t=+document.getElementById('term').value,cap=+document.getElementById('cap').value||0;
+const done=(y-1)*2+t,left=Math.max(0,8-done),rest=Math.max(0,need-have),r=document.getElementById('res');
+if(rest===0){r.innerHTML='卒業に必要な単位数に届いています。区分ごとの単位も足りているか確かめておきましょう。';return}
+if(left===0){r.innerHTML=`残りの学期がありません。あと${rest}単位が必要です。`;return}
+const per=rest/left;let msg=`卒業まであと <span class="big">${rest}</span> 単位<br>残り${left}学期なので、1学期あたり平均 ${per.toFixed(1)} 単位、2単位の授業ならおよそ${Math.ceil(per/2)}コマです。`;
+if(cap&&per>cap)msg+=`<br><b>履修上限の${cap}単位を超えているため、このままでは間に合わない計算です。</b>`;
+else if(cap)msg+=`<br>履修上限まで取ると、あと${Math.ceil(rest/cap)}学期で届きます。`;
+r.innerHTML=msg}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+</script>
+</body>
+</html>

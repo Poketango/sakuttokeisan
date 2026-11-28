@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPA計算ツール 成績と単位数を入れるだけ｜がくツール</title>
+<meta name="description" content="大学のGPAを成績と単位数から自動で計算。S・A・B・C・Fと秀・優・良・可・不可に対応し、目標GPAに届くための次の学期の成績も逆算できます。">
+<link rel="canonical" href="https://gakutool.com/gpa.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>GPA計算ツール</h1>
+<p class="lead">科目ごとの成績と単位数を入れると、GPAを自動で計算します。行は好きなだけ増やせます。</p>
+<div class="tool">
+<div class="row"><div><label for="scale">成績の付け方</label>
+<select id="scale"><option value="s">S・A・B・C・F（4・3・2・1・0）</option><option value="y">秀・優・良・可・不可（4・3・2・1・0）</option><option value="a">A・B・C・D・F（4・3・2・1・0）</option></select></div></div>
+<table id="t"><thead><tr><th>科目名（なくても可）</th><th>単位</th><th>成績</th><th></th></tr></thead><tbody></tbody></table>
+<p><button class="sub" id="add">行を足す</button> <button class="sub" id="add5">5行まとめて足す</button></p>
+<div class="result">GPA <span class="big" id="gpa">-</span><br><span id="detail"></span></div>
+</div>
+<div class="tool">
+<h3 style="margin-top:0">目標GPAまでの逆算</h3>
+<div class="row"><div><label>目標のGPA</label><input id="goal" type="number" step="0.01" value="3.0" style="width:110px"></div>
+<div><label>次の学期に取る単位数</label><input id="next" type="number" value="20" style="width:110px"></div></div>
+<div class="result" id="goalres">上の表に今までの成績を入れると計算します。</div>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>GPAの計算方法</h2>
+<p>GPAは、成績ごとに決められた点数に、その科目の単位数を掛けて合計し、履修した単位数の合計で割った数字です。たとえば2単位の科目でS、2単位の科目でB、4単位の科目でAを取った場合は、4×2と2×2と3×4を足した24を、単位数の合計8で割ってGPAは3.0になります。</p>
+<p>ポイントは、単位数の多い科目ほどGPAへの影響が大きいことです。4単位の語学や演習で落とすと、2単位の講義を落とすより倍の重さで下がります。逆に言えば、単位数の多い授業で良い成績を取るのが、GPAを上げるいちばんの近道です。</p>
+<h2>不合格の科目はGPAに入るのか</h2>
+<p>多くの大学では、F や不可の科目も0点として分母に入ります。単位はもらえないのに、GPAの計算には残るということです。そのため、出席しなくなった授業を放っておくと、0点の科目が積み重なってGPAが大きく下がります。</p>
+<p>大学によっては、決められた期間内に手続きをすれば履修を取り消せたり、再履修して合格すると前の成績を計算から外してくれたりします。取り消しの期限は学期の始めのほうにあることが多いので、要項で日付を確かめておくと安心です。</p>
+<h2>GPAはどこで使われるのか</h2>
+<p>よく使われるのは、給付型や貸与型の奨学金の選考、交換留学の選考、ゼミや研究室の配属、成績優秀者の表彰です。就職活動でエントリーシートに書く欄がある企業もあります。2.0を下回る状態が続くと、大学から面談に呼ばれたり、注意を受けたりする仕組みを置いているところもあります。</p>
+<p>目安としては、3.0を超えていればかなり良い成績で、2.5前後が平均的なところという大学が多いようです。ただし成績の付け方の厳しさは大学や学部でまったく違うので、他大学の人と数字だけを比べてもあまり意味はありません。</p>
+<h2>目標GPAの逆算について</h2>
+<p>下の逆算ツールでは、今までの成績を入れた状態で、次の学期にどれくらいの平均点を取れば目標に届くかを出します。結果が4.0を超える場合は、次の1学期だけでは届かないということです。その場合は2学期、3学期と長い目で見て計画を立てるか、単位数の多い科目に力を入れることを考えてみてください。</p>
+<p class="note">点数の付け方は大学によって異なります。S を4.0ではなく4.3などにしている大学もあるので、自分の大学の要項を確認してください。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+const SC={s:[["S",4],["A",3],["B",2],["C",1],["F",0]],y:[["秀",4],["優",3],["良",2],["可",1],["不可",0]],a:[["A",4],["B",3],["C",2],["D",1],["F",0]]};
+const tb=document.querySelector('#t tbody'),sc=document.getElementById('scale');
+function opts(){return SC[sc.value].map(([n,p])=>`<option value="${p}">${n}</option>`).join('')}
+function addRow(){const tr=document.createElement('tr');tr.innerHTML=`<td><input style="width:100%"></td><td><input type="number" min="0" step="0.5" value="2" style="width:70px"></td><td><select>${opts()}</select></td><td><button class="sub" title="消す">×</button></td>`;tr.querySelector('button').onclick=()=>{tr.remove();calc()};tr.querySelectorAll('input,select').forEach(e=>e.oninput=calc);tb.appendChild(tr);calc()}
+function calc(){let s=0,u=0,got=0;tb.querySelectorAll('tr').forEach(tr=>{const c=parseFloat(tr.children[1].firstChild.value)||0,p=parseFloat(tr.children[2].firstChild.value);s+=c*p;u+=c;if(p>0)got+=c});
+const g=u?s/u:NaN;document.getElementById('gpa').textContent=u?g.toFixed(2):'-';document.getElementById('detail').textContent=u?`履修した単位 ${u}　修得した単位 ${got}　GP合計 ${s}`:'';
+const goal=parseFloat(document.getElementById('goal').value),n=parseFloat(document.getElementById('next').value),r=document.getElementById('goalres');
+if(!u||!n){r.textContent='上の表に今までの成績を入れると計算します。';return}
+const need=(goal*(u+n)-s)/n;
+if(need<=0)r.textContent='次の学期の成績にかかわらず、目標に届いています。';
+else if(need>4)r.textContent=`次の学期で平均${need.toFixed(2)}が必要で、1学期では届きません。もっと先の学期まで含めて考えましょう。`;
+else r.textContent=`次の学期の${n}単位で平均${need.toFixed(2)}以上を取れば、目標のGPA ${goal} に届きます。`}
+sc.onchange=()=>{tb.querySelectorAll('select').forEach(s=>{const v=s.value;s.innerHTML=opts();s.value=v});calc()};
+document.getElementById('add').onclick=addRow;document.getElementById('add5').onclick=()=>{for(let i=0;i<5;i++)addRow()};
+document.getElementById('goal').oninput=calc;document.getElementById('next').oninput=calc;
+for(let i=0;i<6;i++)addRow();
+</script>
+</body>
+</html>

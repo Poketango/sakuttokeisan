@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>参考文献の書き方ジェネレーター 本・論文・Webサイト｜がくツール</title>
+<meta name="description" content="レポートの参考文献リストを、本・論文・Webページの情報を入れるだけで整った形に。著者名、書名、出版社、発行年、URLと閲覧日の書き方も解説しています。">
+<link rel="canonical" href="https://gakutool.com/sankou.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>参考文献の書き方ジェネレーター</h1>
+<p class="lead">資料の種類を選んで情報を入れると、レポートの参考文献リストにそのまま貼れる形に整えます。</p>
+<div class="tool">
+<label>資料の種類</label>
+<select id="kind"><option value="book">本</option><option value="paper">論文・雑誌記事</option><option value="web">Webページ</option></select>
+<div class="row" id="f"></div>
+<div class="result"><div id="out">-</div><p style="margin:8px 0 0"><button class="sub" id="copy">コピーする</button> <span id="msg" class="note"></span></p></div>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>参考文献リストに書くこと</h2>
+<p>参考文献は、読んだ人があとから同じ資料にたどり着けるようにするためのものです。そのため、誰が書いたか、何という題名か、どこから出たか、いつ出たかの4つが基本になります。本なら著者名、書名、出版社、出版年。論文なら著者名、論文名、掲載された雑誌名、巻号、ページ、発行年です。</p>
+<p>書き方の細かい決まりは分野や先生によって違いますが、日本語のレポートでは、本の題名を『』、論文や記事の題名を「」でくくる書き方が広く使われています。このツールもその形で出力しています。授業で書き方の指定がある場合は、そちらに合わせてください。</p>
+<h2>Webページを参考にしたとき</h2>
+<p>Webページは内容が書き換わったり、ページそのものが消えたりすることがあります。そのため、URLに加えて、自分がそのページを見た日付を「閲覧日」として書くのが決まりです。運営している組織の名前が分かる場合は、著者の代わりに組織名を書きます。</p>
+<p>レポートでWebページを使うときは、官公庁や大学、新聞社など、誰が書いたかがはっきりしているページを選ぶようにしましょう。個人のブログやまとめサイトは、内容が正しくても参考文献としては評価されにくいことがあります。</p>
+<h2>本文中での示し方</h2>
+<p>参考文献リストを作るだけでなく、本文のどこでその資料を使ったかも示す必要があります。よく使われるのは、引用した文の後ろに著者名と出版年を書く形と、番号を振ってリストの番号と対応させる形です。他人の文章をそのまま使うときは「」でくくり、自分の言葉で言い換えたときも出典は示します。出典を書かずに他人の文章を使うと、剽窃として単位がもらえなくなることもあるので注意してください。</p>
+<h2>並べる順番</h2>
+<p>リストの並べ方は、著者名の五十音順にするか、本文で使った順にするのが一般的です。日本語と英語の文献が混ざる場合は、日本語の文献を先にまとめ、その後に英語の文献をアルファベット順に並べる書き方がよく見られます。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+const F={book:[['au','著者名','例 山田太郎'],['ti','書名','例 はじめての経済学'],['pu','出版社','例 ○○書房'],['yr','出版年','例 2024']],
+paper:[['au','著者名',''],['ti','論文名',''],['jo','雑誌名',''],['vo','巻・号','例 12巻3号'],['pg','ページ','例 45-60'],['yr','発行年','']],
+web:[['au','著者・運営者',''],['ti','ページの題名',''],['site','サイト名',''],['url','URL','https://'],['dt','閲覧日','']]};
+const kind=document.getElementById('kind'),box=document.getElementById('f');
+function draw(){box.innerHTML='';F[kind.value].forEach(([k,l,p])=>{const d=document.createElement('div');d.innerHTML=`<label>${l}</label><input id="i_${k}" placeholder="${p}" style="width:220px">`;box.appendChild(d)});
+if(kind.value==='web'){const t=new Date();document.getElementById('i_dt').value=`${t.getFullYear()}年${t.getMonth()+1}月${t.getDate()}日`}
+box.querySelectorAll('input').forEach(e=>e.oninput=out);out()}
+function v(k){const e=document.getElementById('i_'+k);return e?e.value.trim():''}
+function out(){let s='';const k=kind.value;
+if(k==='book')s=`${v('au')}${v('yr')?'（'+v('yr')+'）':''}『${v('ti')}』${v('pu')}`;
+if(k==='paper')s=`${v('au')}${v('yr')?'（'+v('yr')+'）':''}「${v('ti')}」『${v('jo')}』${v('vo')}${v('pg')?', '+v('pg')+'頁':''}`;
+if(k==='web')s=`${v('au')?v('au')+'「':'「'}${v('ti')}」${v('site')?'『'+v('site')+'』':''} ${v('url')}（${v('dt')}閲覧）`;
+document.getElementById('out').textContent=s}
+kind.onchange=draw;draw();
+document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(document.getElementById('out').textContent).then(()=>document.getElementById('msg').textContent='コピーしました').catch(()=>document.getElementById('msg').textContent='コピーできませんでした')};
+</script>
+</body>
+</html>

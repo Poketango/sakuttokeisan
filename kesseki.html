@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あと何回休めるか 欠席回数の計算｜がくツール</title>
+<meta name="description" content="大学の授業で「3分の2以上の出席」などの条件から、あと何回欠席できるかを計算するツール。遅刻を欠席に換算するルールにも対応しています。">
+<link rel="canonical" href="https://gakutool.com/kesseki.html">
+<link rel="stylesheet" href="/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4829093383068106" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="/">がく<span>ツール</span></a><nav><a href="/gpa.html">GPA</a><a href="/moji.html">文字数</a><a href="/tani.html">単位</a><a href="/kesseki.html">欠席</a><a href="/shimekiri.html">締切</a><a href="/sankou.html">参考文献</a></nav></div></header>
+<main><div class="wrap">
+
+<h1>あと何回休めるか計算</h1>
+<p class="lead">授業の回数と出席の条件を入れると、試験を受ける資格を失わずにあと何回休めるかを数えます。</p>
+<div class="tool">
+<div class="row">
+<div><label>授業の回数</label><input id="n" type="number" value="15" style="width:100px"></div>
+<div><label>出席の条件</label><select id="rule"><option value="0.6667">3分の2以上</option><option value="0.8">5分の4以上（8割）</option><option value="0.7">7割以上</option><option value="0.75">4分の3以上</option><option value="0.5">半分以上</option></select></div>
+<div><label>今までの欠席</label><input id="ab" type="number" value="0" style="width:100px"></div>
+<div><label>今までの遅刻</label><input id="lt" type="number" value="0" style="width:100px"></div>
+<div><label>遅刻何回で欠席1回</label><input id="lr" type="number" value="3" style="width:100px"></div>
+</div>
+<div class="result" id="res"></div>
+</div>
+<div class="ad"><!--AD--></div>
+<h2>3分の2ルールとは</h2>
+<p>多くの大学では、授業回数の3分の2以上に出席していないと、期末試験を受けられなかったり、成績評価の対象から外されたりします。15回の授業なら、3分の2は10回です。つまり休めるのは5回までで、6回休むとその時点で単位が取れなくなります。</p>
+<p>このルールは学則や履修要項にまとめて書かれていることもあれば、授業ごとのシラバスで先生が独自に決めていることもあります。語学や演習の授業では8割以上の出席を求めることも多く、その場合は15回中12回の出席が必要で、休めるのは3回だけです。</p>
+<h2>遅刻の扱いに注意</h2>
+<p>遅刻を何回かで欠席1回とみなす授業もよくあります。3回の遅刻で欠席1回という決まりが多いですが、2回で1回とする先生もいます。また、授業開始から一定時間を過ぎて入ると遅刻ではなく欠席になることもあります。このツールでは、遅刻の回数を入力すると、決まりに従って欠席に直して計算します。</p>
+<h2>休めるからといって休んでいいわけではない</h2>
+<p>出席の条件を満たしていても、休んだ回の内容が試験に出れば点数は取れません。出席点が成績に入る授業なら、1回休むごとに点数も減っていきます。休める回数は、体調を崩したときや、どうしても外せない用事があるときのための余裕だと考えておくのがおすすめです。</p>
+<p>病気や忌引き、教育実習などで休む場合は、公欠や欠席届の制度で欠席として数えないでもらえることがあります。診断書などが必要になることが多いので、休んだらできるだけ早く学生課や先生に相談してください。</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/">トップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシーポリシー</a><br>© がくツール</div></footer>
+<script>
+function f(){const n=+document.getElementById('n').value||0,r=+document.getElementById('rule').value,ab=+document.getElementById('ab').value||0,lt=+document.getElementById('lt').value||0,lr=+document.getElementById('lr').value||0;
+const mustAttend=Math.ceil(n*r-1e-9),maxAb=n-mustAttend,used=ab+(lr?Math.floor(lt/lr):0),left=maxAb-used,el=document.getElementById('res');
+let m=`${n}回中${mustAttend}回の出席が必要なので、休めるのは全部で${maxAb}回です。<br>`;
+if(lr&&lt)m+=`遅刻${lt}回は欠席${Math.floor(lt/lr)}回として数えています。`+(lt%lr?`あと${lr-lt%lr}回遅刻すると欠席がもう1回増えます。`:'')+'<br>';
+m+=left>=0?`あと <span class="big">${left}</span> 回休めます。`:`<b>欠席が上限を${-left}回超えています。先生や学生課に相談しましょう。</b>`;
+el.innerHTML=m}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+</script>
+</body>
+</html>
